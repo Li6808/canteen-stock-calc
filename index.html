@@ -5,7 +5,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="丰都三中·每周菜谱">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#eef5f3">
+<meta name="theme-color" content="#f5f6f7">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -20,15 +20,15 @@
   font-display:swap;
 }
 :root{
-  /* 配色取自新图标：青绿背景 + 米白餐盘 + 深/浅叶绿 + 橙点 */
-  --bg:#eef5f3;--panel:#fefaf0;--panel2:#f2ece0;--line:#e3e9e2;--line2:#c9d4cc;
-  --tx:#2c3630;--tx2:#63726a;--tx3:#9aa9a1;
-  --ink:#3c8d7f;--ink2:#559f92;--ink-d:#2e6b5f;--gold:#f0d7a8;--gold2:#f6e9c8;
-  --paper:#fbf7ee;--rice:#eef3ec;
-  --amber:#b8863f;--red:#d8623a;--green:#5a9e4a;--blue:#4a8fa8;--purple:#8a6fb0;
-  --amber-bg:#fbf0dc;--red-bg:#fbe9e0;--green-bg:#e9f3e3;--blue-bg:#e3f0f3;--purple-bg:#efe9f8;
-  --orange:#e8623a;
-  --teal:#a8d9d3;
+  /* 配色改回最初的白底浅灰清爽风格 */
+  --bg:#f5f6f7;--panel:#ffffff;--panel2:#f0f2f5;--line:#e5e8ec;--line2:#cfd5dd;
+  --tx:#1a1c1f;--tx2:#5f6672;--tx3:#9aa2ad;
+  --ink:#2f6f8f;--ink2:#4a8fa8;--ink-d:#245873;--gold:#e8d3a0;--gold2:#eef2f5;
+  --paper:#fafbfc;--rice:#f0f2f5;
+  --amber:#ba7517;--red:#c94f3d;--green:#4d8f4a;--blue:#2f6f8f;--purple:#7a4fd0;
+  --amber-bg:#f6ecd8;--red-bg:#f9e6e2;--green-bg:#e7f0e4;--blue-bg:#e2ecf2;--purple-bg:#ece7f8;
+  --orange:#d85a30;
+  --teal:#f5f6f7;
   --r:10px;--r2:14px;
   --font:"FZXiaoBiao","方正小标宋简体","STZhongsong","SimSun",serif;
   --num:"Times New Roman",Times,serif;
@@ -225,7 +225,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--blue)}
    交互保持不变：全部摊开，不做点进去看详情
    ============================================================ */
 body{background:var(--bg)}
-.top{background:var(--teal);border-bottom:1px solid #96cbc4}
+.top{background:var(--panel);border-bottom:1px solid var(--line)}
 .top-in{padding:10px 12px;gap:9px;align-items:center}
 .brand-txt b{font-size:15px;letter-spacing:.4px;color:var(--ink)}
 .brand .subtitle{font-size:10.5px;color:var(--tx3)}
@@ -236,7 +236,7 @@ body{background:var(--bg)}
 }
 .icon-btn{background:var(--paper);border-color:#ded2b8;color:var(--ink)}
 .tab{background:transparent;border-color:#ded2b8;color:var(--tx2)}
-.tab.on{background:var(--ink);border-color:var(--ink);color:#f7efdc}
+.tab.on{background:var(--ink);border-color:var(--ink);color:#ffffff}
 .wrap{padding-top:14px;padding-bottom:96px}
 /* 数字统一用参考图的衬线体 */
 .day-cell .ddate,.dish-row .idx,.prog-txt,.cal-head .ym,.sum-col .cat{font-family:var(--num)}
@@ -264,7 +264,7 @@ body{background:var(--bg)}
 .day-cell.today:not(.sel){background:var(--gold2)}
 .day-cell.today:not(.sel) .ddate{color:var(--ink);font-weight:600}
 .day-cell.sel{background:var(--ink)}
-.day-cell.sel .ddate{color:#f7efdc;font-weight:700}
+.day-cell.sel .ddate{color:#ffffff;font-weight:700}
 .day-cell.other .ddate{color:#bdb39d}
 .day-cell .done{position:absolute;bottom:5px;width:4px;height:4px;border-radius:50%;background:var(--green)}
 .day-cell.sel .done{background:var(--gold)}
@@ -274,7 +274,7 @@ body{background:var(--bg)}
 
 /* 备料清单 */
 .prep-list{gap:0}
-.prep-row{padding:7px 0;border-bottom:1px dashed #efe7d7;font-size:12.5px;align-items:center}
+.prep-row{padding:7px 0;border-bottom:1px dashed var(--line);font-size:12.5px;align-items:center}
 .prep-row:last-child{border-bottom:0}
 .prep-dot{width:8px;height:8px;margin-top:0}
 .prep-cat{flex:0 0 62px;font-size:11px;color:var(--tx3)}
@@ -283,7 +283,7 @@ body{background:var(--bg)}
 /* 食材汇总 */
 .sum-col .cat{font-size:12px;font-weight:700;margin:12px 0 5px;padding-left:8px;border-left-width:3px;letter-spacing:.3px}
 .sum-col .cat:first-child{margin-top:0}
-.ing-row{padding:7px 0 7px 8px;border-bottom:1px dashed #f0e8d8;gap:8px;align-items:center}
+.ing-row{padding:7px 0 7px 8px;border-bottom:1px dashed var(--line);gap:8px;align-items:center}
 .ing-row .iicon{width:22px;height:22px;flex:0 0 22px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:13px;line-height:1}
 .ing-row .dot{
   width:17px;height:17px;flex:0 0 auto;border-radius:50%;
@@ -298,7 +298,7 @@ body{background:var(--bg)}
 .obtn.done{background:var(--green-bg);border-color:var(--green);color:var(--green)}
 
 /* 菜品编号 + 圆形食物图标（统一上下左右居中） */
-.dish-row{align-items:center;gap:9px;padding:8px 0;border-bottom:1px dashed #ebe2cf}
+.dish-row{align-items:center;gap:9px;padding:8px 0;border-bottom:1px dashed var(--line)}
 .dish-row:last-child{border-bottom:0}
 .dish-row .dicon{
   width:30px;height:30px;flex:0 0 30px;border-radius:50%;
@@ -306,18 +306,18 @@ body{background:var(--bg)}
   display:flex;align-items:center;justify-content:center;
   font-size:16px;line-height:1;
 }
-.dish-row .idx{font-family:var(--num);font-size:19px;color:#b7ac93;min-width:22px;line-height:1;text-align:center}
+.dish-row .idx{font-family:var(--num);font-size:19px;color:#9aa2ad;min-width:22px;line-height:1;text-align:center}
 .dish-row .dn{flex:0 0 92px;font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.4}
 .chip{font-size:11px;padding:3px 8px;border-radius:7px;border:1px solid rgba(90,70,35,.05);line-height:1.3}
 .slot-tag{font-size:12px;color:var(--tx2);margin-bottom:6px;font-weight:600}
 
 /* 营养午餐橙卡 */
 .card.lunch{
-  position:relative;margin-top:18px;border:1.5px solid #e9a473;
+  position:relative;margin-top:18px;border:1.5px solid var(--orange);
   background:var(--panel);
 }
 .card.lunch .sec-h .t:before{background:var(--orange)}
-.card.lunch .sec-h .t{color:#b04a26}
+.card.lunch .sec-h .t{color:var(--orange)}
 .lunch-tag{
   position:absolute;top:-12px;left:15px;
   background:linear-gradient(135deg,#e86a35,#cf4e22);color:#fff;
@@ -382,12 +382,13 @@ body{background:var(--bg)}
 <script src="xlsx.full.min.js"></script>
 <script>
 const APP_VERSION='V2.5';
-const DESIGN_REV=5;   // 界面改版小版本，每次改界面 +1，显示在顶栏版本号 V1.x
+const DESIGN_REV=6;   // 界面改版小版本，每次改界面 +1，显示在顶栏版本号 V1.x
 const UI_MAJOR=1;     // 版本号主位，显示为 V1.x
 const MENU_WEEK='15';  // 当前菜谱周次（改周时这里 + MENU_VER 一起改，MENU_VER 自动拼接）
 const APP_BUILD='2026-11-14 22:03:23';
 const CHANGELOG=[
   {version:'V1.'+DESIGN_REV,date:'2026-12-10',items:[
+    'V1.6：配色改回最初的白底浅灰清爽风格，其余（字体/图标/版本号）不变',
     'V1.5：今日备料清单去掉图标，其余板块（菜品/食材汇总/营养午餐）图标保留',
     'V1.4：配色换成新图标的青绿+米白+叶绿+橙点，App 图标换成餐盘图',
     'V1.4：内嵌方正小标宋字体（82KB），手机端也能正确显示',
