@@ -32,6 +32,8 @@
   --r:10px;--r2:14px;
   --font:"FZXiaoBiao","方正小标宋简体","STZhongsong","SimSun",serif;
   --num:"Times New Roman",Times,serif;
+  /* 中英混排：数字先走新罗马，中文回退到方正小标宋 */
+  --mix:"Times New Roman","FZXiaoBiao","方正小标宋简体","STZhongsong","SimSun",serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
@@ -238,9 +240,9 @@ body{background:var(--bg)}
 .tab{background:transparent;border-color:#ded2b8;color:var(--tx2)}
 .tab.on{background:var(--ink);border-color:var(--ink);color:#ffffff}
 .wrap{padding-top:14px;padding-bottom:96px}
-/* 数字统一用参考图的衬线体 */
-.day-cell .ddate,.dish-row .idx,.prog-txt,.cal-head .ym,.sum-col .cat{font-family:var(--num)}
-.dish-row .idx{font-family:var(--num)}
+/* 数字用新罗马；中英混排处（日历标题/进度/分类）数字新罗马+中文方正小标宋 */
+.day-cell .ddate,.dish-row .idx{font-family:var(--num)}
+.prog-txt,.cal-head .ym,.sum-col .cat{font-family:var(--mix)}
 
 /* 白纸卡片 */
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
@@ -382,12 +384,13 @@ body{background:var(--bg)}
 <script src="xlsx.full.min.js"></script>
 <script>
 const APP_VERSION='V2.5';
-const DESIGN_REV=6;   // 界面改版小版本，每次改界面 +1，显示在顶栏版本号 V1.x
+const DESIGN_REV=7;   // 界面改版小版本，每次改界面 +1，显示在顶栏版本号 V1.x
 const UI_MAJOR=1;     // 版本号主位，显示为 V1.x
 const MENU_WEEK='15';  // 当前菜谱周次（改周时这里 + MENU_VER 一起改，MENU_VER 自动拼接）
 const APP_BUILD='2026-11-14 22:03:23';
 const CHANGELOG=[
   {version:'V1.'+DESIGN_REV,date:'2026-12-10',items:[
+    'V1.7：修复日历标题/进度/分类处中文回退宋体问题，中英混排改数字新罗马+中文方正小标宋',
     'V1.6：配色改回最初的白底浅灰清爽风格，其余（字体/图标/版本号）不变',
     'V1.5：今日备料清单去掉图标，其余板块（菜品/食材汇总/营养午餐）图标保留',
     'V1.4：配色换成新图标的青绿+米白+叶绿+橙点，App 图标换成餐盘图',
