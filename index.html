@@ -3,37 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="丰都三中·每周菜谱">
+<meta name="apple-mobile-web-app-title" content="食堂出库">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#f5f6f7">
+<meta name="theme-color" content="#15171a">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>丰都三中·每周菜谱</title>
+<title>食堂出库</title>
 <style>
-/* 内嵌方正小标宋（仅本页用到的 500+ 字，82KB），手机端也能正确显示 */
-@font-face{
-  font-family:"FZXiaoBiao";
-  src:url("fangzheng-xiaobiaosong.woff2") format("woff2");
-  font-display:swap;
-}
 :root{
-  /* 配色改回最初的白底浅灰清爽风格 */
   --bg:#f5f6f7;--panel:#ffffff;--panel2:#f0f2f5;--line:#e5e8ec;--line2:#cfd5dd;
   --tx:#1a1c1f;--tx2:#5f6672;--tx3:#9aa2ad;
-  --ink:#2f6f8f;--ink2:#4a8fa8;--ink-d:#245873;--gold:#e8d3a0;--gold2:#eef2f5;
-  --paper:#fafbfc;--rice:#f0f2f5;
   --amber:#ba7517;--red:#c94f3d;--green:#4d8f4a;--blue:#2f6f8f;--purple:#7a4fd0;
   --amber-bg:#f6ecd8;--red-bg:#f9e6e2;--green-bg:#e7f0e4;--blue-bg:#e2ecf2;--purple-bg:#ece7f8;
   --orange:#d85a30;
-  --teal:#f5f6f7;
   --r:10px;--r2:14px;
-  --font:"FZXiaoBiao","方正小标宋简体","STZhongsong","SimSun",serif;
-  --num:"Times New Roman",Times,serif;
-  /* 中英混排：数字先走新罗马，中文回退到方正小标宋 */
-  --mix:"Times New Roman","FZXiaoBiao","方正小标宋简体","STZhongsong","SimSun",serif;
+  --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
@@ -192,169 +179,12 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--blue)}
   .dish-row .dn{flex:0 0 82px}
   .sum-grid{gap:4px 12px}
 }
-
-/* === 菜谱手册版：藏出库/导入入口 + 轻度精修 === */
-/* 出库入口、导入按钮、单一「菜谱」标签均隐藏，功能代码保留 */
-#tabOut,#tabMain,#btnImport{display:none!important}
-.tabbar{display:none!important}
-.brand{font-size:16px;letter-spacing:.2px}
-.brand b{font-weight:600}
-.top-in{padding:11px 14px}
-.card{border-radius:14px;padding:14px}
-.sec-h .t{font-weight:600}
-.cal-head .ym{font-weight:600}
-.cal-week{gap:2px;margin-bottom:2px}
-.cal-week span{padding:2px 0}
-.cal-grid{gap:2px}
-.cal-day{height:30px;border-radius:8px}
-.cal-legend{margin-top:8px}
-
-/* === 标题副标题 + 备料清单 === */
-.brand-txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
-.brand .subtitle{font-size:11px;color:var(--tx3);font-weight:400;white-space:nowrap}
-.cal-head{justify-content:flex-start;gap:10px}
-.cal-head .cal-nav{margin-left:auto}
-.prep-list{display:flex;flex-direction:column;gap:9px}
-.prep-row{display:flex;align-items:flex-start;gap:9px;font-size:13px;line-height:1.5}
-.prep-dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;margin-top:5px}
-.prep-cat{font-size:11px;color:var(--tx3);flex:0 0 58px;padding-top:1px}
-.prep-ings{flex:1;color:var(--tx);word-break:break-all}
-.prep-none{color:var(--tx3);font-size:12px}
-
-/* ============================================================
-   暖米绿纸感重设计 · r1
-   风格：暖米纸底 / 墨绿大卡 / 米金衬线数字 / 一周日历 / 白纸卡片
-   交互保持不变：全部摊开，不做点进去看详情
-   ============================================================ */
-body{background:var(--bg)}
-.top{background:var(--panel);border-bottom:1px solid var(--line)}
-.top-in{padding:10px 12px;gap:9px;align-items:center}
-.brand-txt b{font-size:15px;letter-spacing:.4px;color:var(--ink)}
-.brand .subtitle{font-size:10.5px;color:var(--tx3)}
-.brand .ver{
-  font-size:10px;color:var(--ink);background:var(--gold2);
-  border:1px solid #e3d2a6;border-radius:8px;padding:3px 7px;
-  font-weight:600;white-space:nowrap;
-}
-.icon-btn{background:var(--paper);border-color:#ded2b8;color:var(--ink)}
-.tab{background:transparent;border-color:#ded2b8;color:var(--tx2)}
-.tab.on{background:var(--ink);border-color:var(--ink);color:#ffffff}
-.wrap{padding-top:14px;padding-bottom:96px}
-/* 数字用新罗马；中英混排处（日历标题/进度/分类）数字新罗马+中文方正小标宋 */
-.day-cell .ddate,.dish-row .idx{font-family:var(--num)}
-.prog-txt,.cal-head .ym,.sum-col .cat{font-family:var(--mix)}
-
-/* 白纸卡片 */
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.sec-h{margin:1px 0 11px}
-.sec-h .t{font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
-.sec-h .t:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--ink);flex:0 0 auto}
-.sec-h .s{font-size:11px;color:var(--tx3)}
-
-/* 一周日历 */
-.cal-head{margin-bottom:9px}
-.cal-head .ym{font-size:14px;font-weight:600;color:var(--ink)}
-.cal-nav button{background:var(--paper);border-color:#ded2b8;color:var(--ink)}
-.cal-week{margin-bottom:4px}
-.cal-week span{font-size:11px;color:var(--tx3);letter-spacing:.5px}
-.cal-grid{gap:4px}
-.day-cell{
-  height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  border-radius:12px;cursor:pointer;position:relative;border:1px solid transparent;
-}
-.day-cell .ddate{font-size:12px;color:var(--tx2)}
-.day-cell.today:not(.sel){background:var(--gold2)}
-.day-cell.today:not(.sel) .ddate{color:var(--ink);font-weight:600}
-.day-cell.sel{background:var(--ink)}
-.day-cell.sel .ddate{color:#ffffff;font-weight:700}
-.day-cell.other .ddate{color:#bdb39d}
-.day-cell .done{position:absolute;bottom:5px;width:4px;height:4px;border-radius:50%;background:var(--green)}
-.day-cell.sel .done{background:var(--gold)}
-.cal-tip{text-align:center;font-size:11px;color:var(--tx3);margin-top:9px;letter-spacing:.3px}
-.cal-tip i{font-style:normal;color:var(--ink);cursor:pointer;padding:0 12px;font-size:15px}
-.cal-legend{justify-content:center;margin-top:7px;gap:16px;font-size:10.5px}
-
-/* 备料清单 */
-.prep-list{gap:0}
-.prep-row{padding:7px 0;border-bottom:1px dashed var(--line);font-size:12.5px;align-items:center}
-.prep-row:last-child{border-bottom:0}
-.prep-dot{width:8px;height:8px;margin-top:0}
-.prep-cat{flex:0 0 62px;font-size:11px;color:var(--tx3)}
-.prep-ings{font-size:12.5px}
-
-/* 食材汇总 */
-.sum-col .cat{font-size:12px;font-weight:700;margin:12px 0 5px;padding-left:8px;border-left-width:3px;letter-spacing:.3px}
-.sum-col .cat:first-child{margin-top:0}
-.ing-row{padding:7px 0 7px 8px;border-bottom:1px dashed var(--line);gap:8px;align-items:center}
-.ing-row .iicon{width:22px;height:22px;flex:0 0 22px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:13px;line-height:1}
-.ing-row .dot{
-  width:17px;height:17px;flex:0 0 auto;border-radius:50%;
-  border:1.5px solid var(--line2);display:inline-flex;align-items:center;justify-content:center;
-  font-size:10px;color:#fff;line-height:1;
-}
-.ing-row .dot.on{background:var(--ink);border-color:var(--ink)}
-.ing-row .nm{font-weight:500;font-size:13.5px}
-.ing-row .slots .s{font-size:10px;border:1px solid var(--line);border-radius:5px;padding:1px 4px}
-.ing-row .slots .s.mid{border-color:var(--orange);color:var(--orange)}
-.obtn{border-radius:8px;padding:4px 9px;font-size:10.5px;border:1px solid var(--ink);color:var(--ink)}
-.obtn.done{background:var(--green-bg);border-color:var(--green);color:var(--green)}
-
-/* 菜品编号 + 圆形食物图标（统一上下左右居中） */
-.dish-row{align-items:center;gap:9px;padding:8px 0;border-bottom:1px dashed var(--line)}
-.dish-row:last-child{border-bottom:0}
-.dish-row .dicon{
-  width:30px;height:30px;flex:0 0 30px;border-radius:50%;
-  background:var(--paper);border:1px solid var(--line);
-  display:flex;align-items:center;justify-content:center;
-  font-size:16px;line-height:1;
-}
-.dish-row .idx{font-family:var(--num);font-size:19px;color:#9aa2ad;min-width:22px;line-height:1;text-align:center}
-.dish-row .dn{flex:0 0 92px;font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.4}
-.chip{font-size:11px;padding:3px 8px;border-radius:7px;border:1px solid rgba(90,70,35,.05);line-height:1.3}
-.slot-tag{font-size:12px;color:var(--tx2);margin-bottom:6px;font-weight:600}
-
-/* 营养午餐橙卡 */
-.card.lunch{
-  position:relative;margin-top:18px;border:1.5px solid var(--orange);
-  background:var(--panel);
-}
-.card.lunch .sec-h .t:before{background:var(--orange)}
-.card.lunch .sec-h .t{color:var(--orange)}
-.lunch-tag{
-  position:absolute;top:-12px;left:15px;
-  background:linear-gradient(135deg,#e86a35,#cf4e22);color:#fff;
-  font-size:11px;font-weight:700;letter-spacing:.5px;
-  padding:5px 13px;border-radius:9px 9px 9px 0;
-  
-}
-.card.lunch .obtn{border-color:var(--orange);color:var(--orange)}
-.card.lunch .obtn.done{border-color:var(--green);color:var(--green)}
-.card.lunch .ing-row .dot.on{background:var(--orange);border-color:var(--orange)}
-
-/* 底部进度条 */
-.confirm-bar{
-  left:0;right:0;bottom:0;border-radius:0;
-  background:var(--panel);border-top:1px solid var(--line);
-  padding:11px 18px;padding-bottom:calc(11px + env(safe-area-inset-bottom));
-  
-}
-.confirm-bar .prog{flex-direction:row;align-items:center;gap:12px}
-.prog-bg{background:var(--panel2);height:8px;flex:1}
-.prog-fill{background:var(--ink)}
-.prog-txt{color:var(--ink);font-size:12px;letter-spacing:.3px;white-space:nowrap;font-weight:600}
-
-@media(max-width:420px){
-  .dish-row .dn{flex:0 0 84px}
-  .day-cell{height:43px}
-}
 </style>
 </head>
 <body>
 <div class="top">
   <div class="top-in">
-    <div class="brand">
-      <div class="brand-txt"><b>丰都三中 · 每周菜谱</b><span class="subtitle" id="dateSub"></span></div>
-    </div>
+    <div class="brand"><b>食堂出库</b><span class="ver" id="verBadge"></span></div>
     <div class="tabbar">
       <button class="tab on" id="tabMain" onclick="switchView('main')">菜谱</button>
       <button class="tab" id="tabOut" onclick="switchView('outbound')">出库</button>
@@ -384,35 +214,8 @@ body{background:var(--bg)}
 <script src="xlsx.full.min.js"></script>
 <script>
 const APP_VERSION='V2.5';
-const DESIGN_REV=7;   // 界面改版小版本，每次改界面 +1，显示在顶栏版本号 V1.x
-const UI_MAJOR=1;     // 版本号主位，显示为 V1.x
-const MENU_WEEK='15';  // 当前菜谱周次（改周时这里 + MENU_VER 一起改，MENU_VER 自动拼接）
 const APP_BUILD='2026-11-14 22:03:23';
 const CHANGELOG=[
-  {version:'V1.'+DESIGN_REV,date:'2026-12-10',items:[
-    'V1.7：修复日历标题/进度/分类处中文回退宋体问题，中英混排改数字新罗马+中文方正小标宋',
-    'V1.6：配色改回最初的白底浅灰清爽风格，其余（字体/图标/版本号）不变',
-    'V1.5：今日备料清单去掉图标，其余板块（菜品/食材汇总/营养午餐）图标保留',
-    'V1.4：配色换成新图标的青绿+米白+叶绿+橙点，App 图标换成餐盘图',
-    'V1.4：内嵌方正小标宋字体（82KB），手机端也能正确显示',
-    'V1.4：版本号改 V1.x 格式，显示在顶栏日期后；去掉日历里的 r 号',
-    'V1.4：所有食材行（备料/汇总/营养午餐）都加圆形食材图标',
-    'r3：每道菜加圆形食物图标，自动按菜名匹配',
-    'r3：字体换方正小标宋，数字换 Times New Roman 新罗马体',
-    'r3：删掉顶栏 logo 图标，各行统一上下左右居中对齐',
-    'r3：去掉渐变/阴影等装饰，改干净纸感',
-    'r2：字体换成参考图的宋体衬线风格，数字统一衬线体',
-    'r2：删掉顶部墨绿主卡，主绿色调改用 App 图标「食材纸箱」的中绿',
-    'r2：日历删掉「滑动查看其他周」提示，标题栏重排后完整显示',
-    'r2：底部进度条改为贴底固定通栏，不再悬浮',
-  ]},
-  {version:'V2.5 · r1',date:'2026-12-10',items:[
-    '界面重设计 r1：暖米纸底 + 墨绿主卡 + 米金衬线日期，白纸卡片分组',
-    '日历改为「只显示当前一周」：周一至周日横排，左右箭头按周切换',
-    '全天菜谱加 01/02/03 编号，营养午餐改橙色标签卡，食材行加勾选圆点',
-    '顶部显示版本号 V1.x，每改一版递增一次，显示在标题栏日期后',
-    '保持「全部摊开」：备料清单、食材汇总、出库单、已出库绿点、进度条全部保留'
-  ]},
   {version:'V2.5',date:'2026-11-14 22:03:23',items:[
     '出库录入改为「按菜谱」：选日期+餐次，自动列出当天菜谱全部食材，无需逐个手填品名',
     '数量/单价/单位输入即自动保存（不再需要「添加」按钮），分类按食材名自动判定',
@@ -462,9 +265,10 @@ const EXACT_CAT={
   '瘦肉':'肉类','三线肉':'肉类','五花肉':'肉类','排骨':'肉类','牛肉':'肉类',
   '猪蹄':'肉类','鸡':'肉类','鸭':'肉类','肉片':'肉类','肉沫':'肉类','肉末':'肉类',
   '肉丝':'肉类','鲜鸡':'肉类',
-  '青豆':'干鲜','玉米':'干鲜','红苕粉条':'干鲜','红薯粉条':'干鲜','大豆':'干鲜',
-  '黄豆':'干鲜','紫菜':'干鲜','海带':'干鲜','海带丝':'干鲜','豌豆粉条':'干鲜',
-  '米豆':'干鲜','木耳':'干鲜','粉条':'干鲜','水盐菜':'干鲜','苕粉':'干鲜'
+  /* 修正：土豆/青豆/木耳/海带/海带丝/紫菜/酸豇豆 归蔬菜（此前被"豆"字或旧规则误归干鲜） */
+  '土豆':'蔬菜','青豆':'蔬菜','木耳':'蔬菜','海带':'蔬菜','海带丝':'蔬菜','紫菜':'蔬菜','酸豇豆':'蔬菜',
+  '玉米':'干鲜','红苕粉条':'干鲜','红薯粉条':'干鲜','大豆':'干鲜',
+  '黄豆':'干鲜','豌豆粉条':'干鲜','米豆':'干鲜','粉条':'干鲜','水盐菜':'干鲜','苕粉':'干鲜'
 };
 function catOf(name){
   if(S.cat[name])return S.cat[name];
@@ -520,7 +324,7 @@ const SLOTS=['早','午','晚'];
 const SLOT_NAMES={早:'早餐',午:'午餐',晚:'晚餐'};
 
 const LSKEY='canteen_menu_v2';
-const MENU_VER='2026w'+MENU_WEEK;   // 菜谱版本：改 MENU_WEEK + DEFAULT_MENU 即可让老用户自动更新菜谱
+const MENU_VER='2026w15';   // 菜谱版本：改动 DEFAULT_MENU 时同步改这里，即可让老用户自动更新菜谱
 let S=load()||fresh();
 let cur=new Date();
 let view='main';
@@ -563,31 +367,23 @@ function render(){
   const dow=dowOf(cur);
   const wrap=$('wrap');
   const selIso=iso(cur);
-  const total=countDishes(dow);
-  const filled=countFilled(dow);
   let h='';
 
-  // 一周日历（只显示周一~周日）
   h+=`<div class="card">
     <div class="cal-head">
-      <span class="ym">${cur.getFullYear()}年${cur.getMonth()+1}月 · 第${MENU_WEEK}周菜谱</span>
+      <span class="ym">${cur.getFullYear()}年${cur.getMonth()+1}月</span>
       <div class="cal-nav">
-        <button onclick="shiftWeek(-1)">‹</button>
-        <button onclick="shiftWeek(1)">›</button>
+        <button onclick="shiftMonth(-1)">‹</button>
+        <button onclick="shiftMonth(1)">›</button>
       </div>
     </div>
     <div class="cal-week"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
     <div class="cal-grid">${calGrid()}</div>
     <div class="cal-legend">
-      <span><i style="background:var(--gold2)"></i>今天</span>
-      <span><i style="background:var(--ink)"></i>选中</span>
+      <span><i style="background:var(--blue)"></i>今天</span>
+      <span><i style="background:var(--tx)"></i>选中</span>
       <span><i style="background:var(--green)"></i>已出库</span>
     </div>
-  </div>`;
-
-  h+=`<div class="card">
-    <div class="sec-h"><span class="t">今日备料清单</span><span class="s">${DAYS[dow-1]} · 按分类</span></div>
-    <div class="prep-list">${prepList(dow)}</div>
   </div>`;
 
   h+=`<div class="card">
@@ -601,19 +397,20 @@ function render(){
   </div>`;
 
   h+=`<div class="card lunch">
-    <span class="lunch-tag">营养午餐</span>
-    <div class="sec-h"><span class="t">午餐食材</span><span class="s">单独一份 · 后跟出库单</span></div>
+    <div class="sec-h"><span class="t" style="color:var(--orange)">营养午餐食材</span><span class="s">单独一份 · 后跟出库单</span></div>
     <div class="sum-grid">${sumGrid(dow,'午',true)}</div>
   </div>`;
 
   wrap.innerHTML=h;
 
   // 底部进度条
+  const total=countDishes(dow);
+  const filled=countFilled(dow);
   $('confirmBar').style.display='block';
   $('confirmBar').innerHTML=`
     <div class="prog">
-      <div class="prog-txt">已填出库单 ${filled} / ${total}</div>
       <div class="prog-bg"><div class="prog-fill" style="width:${total?Math.round(filled/total*100):0}%"></div></div>
+      <div class="prog-txt">已填出库单 ${filled} / ${total}</div>
     </div>`;
 }
 /* 当天食材总数（去重） */
@@ -643,50 +440,29 @@ function toggleOb(ing,lunch){
   save();render();
 }
 
-/* 只显示当前所在周的周一~周日 */
-function weekDates(){
-  const d=new Date(cur);
-  d.setDate(d.getDate()-(dowOf(d)-1));   // 回到本周一
-  return Array.from({length:7},(_,i)=>{
-    const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);
-    return x;
-  });
-}
 function calGrid(){
-  const dates=weekDates();
-  const tIso=iso(new Date());
+  const y=cur.getFullYear(),m=cur.getMonth();
+  const first=new Date(y,m,1);
+  const startDow=first.getDay()===0?7:first.getDay();
+  const daysInMonth=new Date(y,m+1,0).getDate();
+  const today=new Date();
+  const tIso=iso(today);
   const selIso=iso(cur);
-  return dates.map(dt=>{
+  let cells='';
+  for(let i=1;i<startDow;i++)cells+='<div class="cal-day empty"></div>';
+  for(let d=1;d<=daysInMonth;d++){
+    const dt=new Date(y,m,d);
     const di=iso(dt);
-    let cls='day-cell';
+    let cls='cal-day';
+    if(di===tIso)cls+=' today';
     if(di===selIso)cls+=' sel';
-    else if(di===tIso)cls+=' today';
     if(!S.out[di]&&di!==selIso&&di!==tIso)cls+=' other';
     const done=S.out[di]?'<span class="done"></span>':'';
-    const label=(dt.getMonth()+1)+'/'+String(dt.getDate()).padStart(2,'0');
-    return `<div class="${cls}" onclick="pick('${di}')"><span class="ddate">${label}</span>${done}</div>`;
-  }).join('');
+    cells+=`<div class="${cls}" onclick="pick('${di}')">${d}${done}</div>`;
+  }
+  return cells;
 }
 
-
-function prepList(dow){
-  const groups={};CATS.forEach(c=>groups[c]=[]);
-  const seen=new Set();
-  SLOTS.forEach(sl=>{
-    S.menu[dow][sl].forEach(x=>x.i.forEach(ing=>{
-      if(seen.has(ing))return;seen.add(ing);
-      groups[catOf(ing)].push(ing);
-    }));
-  });
-  // 午餐单独补菜油（与 sumGrid 一致）
-  if(!seen.has('菜油'))groups[catOf('菜油')].push('菜油');
-  const colorVar={'米油面蛋':'var(--amber)','肉类':'var(--red)','蔬菜':'var(--green)','干鲜':'var(--purple)'};
-  return CATS.map(c=>{
-    const arr=groups[c];
-    if(!arr.length)return '';
-    return `<div class="prep-row"><span class="prep-dot" style="background:${colorVar[c]}"></span><span class="prep-cat">${c}</span><span class="prep-ings">${arr.map(esc).join(' · ')}</span></div>`;
-  }).join('');
-}
 function sumGrid(dow,slot,onlyLunch){
   const group={};
   CATS.forEach(c=>group[c]=[]);
@@ -727,64 +503,15 @@ function sumGrid(dow,slot,onlyLunch){
       const doneKey=di+(onlyLunch?'|午':'')+'|'+ing;
       const done=S.outDetail[doneKey];
       return `<div class="ing-row">
-        <span class="iicon">${ingIcon(ing)}</span>
-        <span class="dot${done?' on':''}">${done?'✓':''}</span>
         <span class="nm">${esc(ing)}</span>
         ${s.length?`<span class="slots">${slotsHtml}</span>`:''}
         <button class="obtn${done?' done':''}" onclick="toggleOb('${esc(ing)}',${onlyLunch?'true':'false'})">${done?'✓ 已填':'出库单'}</button>
       </div>`;
     }).join('');
-    return `<div class="sum-col"><div class="cat ${meta.c}">${c} · ${arr.length}样</div>${rows}</div>`;
+    return `<div class="sum-col"><div class="cat ${meta.c}">${c}</div>${rows}</div>`;
   }).join('');
 }
 
-/* 菜品图标：按菜名关键词自动匹配一个 emoji，放在菜名前的圆形底里 */
-function dishIcon(name){
-  const n=name||'';
-  if(/米饭/.test(n))return '🍚';
-  if(/稀饭|粥/.test(n))return '🥣';
-  if(/面条|鸡蛋面|牛肉面|面$/.test(n))return '🍜';
-  if(/包子|馒头|花卷/.test(n))return '🥟';
-  if(/汤$/.test(n))return '🍲';
-  if(/排骨/.test(n))return '🍖';
-  if(/牛肉/.test(n))return '🥩';
-  if(/鸡|鸭|禽/.test(n))return '🍗';
-  if(/肉/.test(n))return '🍖';
-  if(/蛋/.test(n))return '🥚';
-  if(/南瓜|倭瓜/.test(n))return '🎃';
-  if(/玉米/.test(n))return '🌽';
-  if(/豆腐|豆干/.test(n))return '🫘';
-  if(/鱼/.test(n))return '🐟';
-  if(/粉|苕粉/.test(n))return '🍝';
-  if(/土豆|洋芋/.test(n))return '🥔';
-  if(/萝卜/.test(n))return '🥕';
-  if(/冬瓜|倭瓜|瓜/.test(n))return '🥒';
-  if(/西红柿|番茄/.test(n))return '🍅';
-  return '🥬';
-}
-/* 食材图标：按食材名匹配 emoji */
-function ingIcon(name){
-  const n=name||'';
-  if(/大米|米/.test(n)&&!/米豆/.test(n))return '🍚';
-  if(/面粉|馒头|包子/.test(n))return '🌾';
-  if(/面条|粉条|苕粉|粉丝/.test(n))return '🍜';
-  if(/菜油|油$/.test(n))return '🫒';
-  if(/鸡蛋|蛋/.test(n))return '🥚';
-  if(/排骨/.test(n))return '🍖';
-  if(/牛肉/.test(n))return '🥩';
-  if(/鸡|鸭|羊肉/.test(n))return '🍗';
-  if(/肉/.test(n))return '🥩';
-  if(/海带|紫菜|木耳/.test(n))return '🌿';
-  if(/黄豆|大豆|米豆|青豆|豌豆/.test(n))return '🫘';
-  if(/玉米/.test(n))return '🌽';
-  if(/南瓜|倭瓜|冬瓜|瓜/.test(n))return '🎃';
-  if(/土豆|洋芋/.test(n))return '🥔';
-  if(/萝卜/.test(n))return '🥕';
-  if(/西红柿|番茄/.test(n))return '🍅';
-  if(/豆腐|豆干/.test(n))return '🧈';
-  if(/莲白|白菜|油麦菜|小白菜|花菜|豆芽|芹菜|蒜苔|豇豆|茄子|藕|青椒|尖椒|洋葱/.test(n))return '🥬';
-  return '🥬';
-}
 function slotBlock(dow,slot){
   const dishes=S.menu[dow][slot];
   const editing=window._editing;
@@ -794,8 +521,6 @@ function slotBlock(dow,slot){
       return `<span class="chip ${CAT_META[c].c}" onclick="editIng(${dow},'${slot}',${xi},'${esc(ing)}')">${esc(ing)}</span>`;
     }).join('');
     return `<div class="dish-row">
-      <span class="dicon">${dishIcon(x.n)}</span>
-      <span class="idx">${String(xi+1).padStart(2,'0')}</span>
       <span class="dn" onclick="editDish(${dow},'${slot}',${xi})">${esc(x.n)}</span>
       <span class="ings">${chips}${editing?`<span class="add" onclick="addIng(${dow},'${slot}',${xi})">+</span>`:''}</span>
       ${editing?`<span class="del" onclick="delDish(${dow},'${slot}',${xi})">删</span>`:''}
@@ -838,8 +563,7 @@ function saveAddDish(dow,slot){
   save();render();closeM();
 }
 
-function shiftWeek(d){cur=new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+d*7);render();}
-function shiftMonth(d){shiftWeek(d);}   // 兼容旧调用
+function shiftMonth(d){cur=new Date(cur.getFullYear(),cur.getMonth()+d,1);render();}
 function pick(isoStr){
   const p=isoStr.split('-');
   cur=new Date(+p[0],+p[1]-1,+p[2]);
@@ -1288,7 +1012,7 @@ function exportLunchImage(){
 }
 
 function init(){
-  $('dateSub').innerHTML=(new Date().getMonth()+1)+'月'+(new Date().getDate())+'日 '+DAYS[dowOf(new Date())-1]+'  <b style="color:var(--ink-d);font-weight:700">V'+UI_MAJOR+'.'+DESIGN_REV+'</b>';
+  $('verBadge').textContent=APP_VERSION;
   window._editing=false;
   cur=new Date();
   render();
