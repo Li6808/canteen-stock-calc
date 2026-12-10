@@ -14,15 +14,17 @@
 <title>丰都三中·每周菜谱</title>
 <style>
 :root{
-  --bg:#f5efe1;--panel:#fffcf5;--panel2:#f0e9d8;--line:#e6dcc6;--line2:#cabfa6;
+  --bg:#f7f1e3;--panel:#fffdf7;--panel2:#f2ecdc;--line:#e8dfc9;--line2:#cfc4a9;
   --tx:#2b332c;--tx2:#6a7268;--tx3:#a09988;
-  --ink:#1e4736;--ink2:#2d5c47;--gold:#e8d3a0;--gold2:#f2e3bd;
-  --paper:#faf5e9;--rice:#f0e7d2;
+  /* 主绿改成 App 图标「食材纸箱」的中绿，比原先深墨绿更亮更饱满 */
+  --ink:#3f7b5b;--ink2:#578f6d;--ink-d:#28553f;--gold:#e8d3a0;--gold2:#f2e3bd;
+  --paper:#fbf6ea;--rice:#f0e7d2;
   --amber:#b07d3a;--red:#b85c4a;--green:#2e7d54;--blue:#2f6f8f;--purple:#7a5fa8;
   --amber-bg:#f6ecd8;--red-bg:#f9e6e2;--green-bg:#e7f0e4;--blue-bg:#e2ecf2;--purple-bg:#ece7f8;
   --orange:#d85a30;
   --r:10px;--r2:14px;
-  --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  --font:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;
+  --num:Georgia,"Times New Roman","Songti SC",serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
@@ -227,7 +229,7 @@ body{
 .top-in{padding:9px 12px;gap:9px}
 .logo-plate{
   width:34px;height:34px;flex:0 0 auto;border-radius:10px;
-  background:linear-gradient(145deg,#2c6049,#173e2e);
+  background:linear-gradient(145deg,#4f9670,#376a4d);
   display:flex;align-items:center;justify-content:center;
   box-shadow:0 2px 7px rgba(23,62,46,.25);
 }
@@ -243,38 +245,10 @@ body{
 .icon-btn{background:var(--paper);border-color:#ded2b8;color:var(--ink)}
 .tab{background:transparent;border-color:#ded2b8;color:var(--tx2)}
 .tab.on{background:var(--ink);border-color:var(--ink);color:#f7efdc}
-.wrap{padding-bottom:112px}
-
-/* 墨绿主卡 */
-.hero{
-  position:relative;overflow:hidden;
-  background:linear-gradient(135deg,#265540 0%,#1d4635 55%,#15392b 100%);
-  border-radius:18px;padding:17px 19px;margin-bottom:12px;
-  color:#f7efdc;display:flex;align-items:center;gap:16px;
-  box-shadow:0 8px 22px rgba(21,57,43,.20);
-}
-.hero:after{
-  content:'';position:absolute;right:-34px;bottom:-58px;
-  width:170px;height:170px;border-radius:50%;
-  border:1px solid rgba(232,211,160,.20);
-  box-shadow:0 0 0 20px rgba(232,211,160,.045),0 0 0 40px rgba(232,211,160,.03);
-  pointer-events:none;
-}
-.hero-left{min-width:82px;position:relative;z-index:1}
-.hero-num{font-family:Georgia,"Times New Roman",serif;font-size:54px;line-height:.95;color:var(--gold);letter-spacing:-2px}
-.hero-date{font-size:11.5px;color:rgba(247,239,220,.82);margin-top:5px;white-space:nowrap}
-.hero-right{flex:1;min-width:0;position:relative;z-index:1}
-.hero-meals div{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  font-size:12.5px;padding:3px 0;border-bottom:1px dashed rgba(232,211,160,.22);
-}
-.hero-meals div:last-child{border-bottom:0}
-.hero-meals span{color:rgba(247,239,220,.78)}
-.hero-meals b{font-weight:600;color:#f7efdc;font-size:13px}
-.hero-badge{
-  display:inline-block;margin-top:7px;background:var(--gold);color:#234a38;
-  font-size:10.5px;font-weight:700;padding:3px 10px;border-radius:10px;letter-spacing:.2px;
-}
+.wrap{padding-top:14px;padding-bottom:96px}
+/* 数字统一用参考图的衬线体 */
+.day-cell .ddate,.dish-row .idx,.prog-txt,.cal-head .ym,.sum-col .cat{font-family:var(--num)}
+.dish-row .idx{font-family:var(--num)}
 
 /* 白纸卡片 */
 .card{background:var(--panel);border:1px solid #efe6d2;border-radius:18px;padding:15px 16px;box-shadow:0 4px 16px rgba(92,72,36,.05)}
@@ -359,17 +333,17 @@ body{
 
 /* 底部进度条 */
 .confirm-bar{
-  left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));
-  background:linear-gradient(135deg,#285943,#1b4333);border:0;border-radius:15px;
-  padding:12px 17px;box-shadow:0 8px 24px rgba(21,57,43,.26);
+  left:0;right:0;bottom:0;border-radius:0;
+  background:var(--panel);border-top:1px solid var(--line);
+  padding:11px 18px;padding-bottom:calc(11px + env(safe-area-inset-bottom));
+  box-shadow:0 -3px 14px rgba(63,123,91,.08);
 }
-.prog-bg{background:rgba(255,255,255,.18);height:7px}
-.prog-fill{background:var(--gold)}
-.prog-txt{color:#f2e3bd;font-size:11.5px;letter-spacing:.3px}
+.confirm-bar .prog{flex-direction:row;align-items:center;gap:12px}
+.prog-bg{background:var(--panel2);height:8px;flex:1}
+.prog-fill{background:var(--ink)}
+.prog-txt{color:var(--ink);font-size:12px;letter-spacing:.3px;white-space:nowrap;font-weight:600}
 
 @media(max-width:420px){
-  .hero-num{font-size:46px}
-  .hero-left{min-width:72px}
   .dish-row .dn{flex:0 0 84px}
   .day-cell{height:43px}
 }
@@ -380,8 +354,7 @@ body{
   <div class="top-in">
     <div class="brand">
       <div class="logo-plate"><span class="logo-inner"></span></div>
-      <div class="brand-txt"><b>丰都三中·每周菜谱</b><span class="subtitle" id="dateSub"></span></div>
-      <span class="ver" id="verBadge"></span>
+      <div class="brand-txt"><b>丰都三中 · 每周菜谱</b><span class="subtitle" id="dateSub"></span></div>
     </div>
     <div class="tabbar">
       <button class="tab on" id="tabMain" onclick="switchView('main')">菜谱</button>
@@ -412,11 +385,17 @@ body{
 <script src="xlsx.full.min.js"></script>
 <script>
 const APP_VERSION='V2.5';
-const DESIGN_REV=1;   // 界面改版小版本，每次改界面 +1，显示在标题徽章
+const DESIGN_REV=2;   // 界面改版小版本，每次改界面 +1，显示在日历标题
 const MENU_WEEK='15';  // 当前菜谱周次（改周时这里 + MENU_VER 一起改，MENU_VER 自动拼接）
 const APP_BUILD='2026-11-14 22:03:23';
 const CHANGELOG=[
   {version:'V2.5 · r'+DESIGN_REV,date:'2026-12-10',items:[
+    'r2：字体换成参考图的宋体衬线风格，数字统一衬线体',
+    'r2：删掉顶部墨绿主卡，主绿色调改用 App 图标「食材纸箱」的中绿',
+    'r2：日历删掉「滑动查看其他周」提示，标题栏重排后完整显示',
+    'r2：底部进度条改为贴底固定通栏，不再悬浮',
+  ]},
+  {version:'V2.5 · r1',date:'2026-12-10',items:[
     '界面重设计 r1：暖米纸底 + 墨绿主卡 + 米金衬线日期，白纸卡片分组',
     '日历改为「只显示当前一周」：周一至周日横排，左右箭头按周切换',
     '全天菜谱加 01/02/03 编号，营养午餐改橙色标签卡，食材行加勾选圆点',
@@ -577,26 +556,10 @@ function render(){
   const filled=countFilled(dow);
   let h='';
 
-  // 墨绿主卡：日期大数字 + 三餐菜品数 + 出库进度
-  h+=`<div class="hero">
-    <div class="hero-left">
-      <div class="hero-num">${cur.getDate()}</div>
-      <div class="hero-date">${cur.getMonth()+1}月 · ${DAYS[dow-1]}</div>
-    </div>
-    <div class="hero-right">
-      <div class="hero-meals">
-        <div><span>早餐</span><b>${S.menu[dow]['早'].length} 道</b></div>
-        <div><span>午餐</span><b>${S.menu[dow]['午'].length} 道</b></div>
-        <div><span>晚餐</span><b>${S.menu[dow]['晚'].length} 道</b></div>
-      </div>
-      <span class="hero-badge">已出库 ${filled} / ${total}</span>
-    </div>
-  </div>`;
-
   // 一周日历（只显示周一~周日）
   h+=`<div class="card">
     <div class="cal-head">
-      <span class="ym">${cur.getFullYear()}年${cur.getMonth()+1}月 · 第${MENU_WEEK}周菜谱</span>
+      <span class="ym">${cur.getFullYear()}年${cur.getMonth()+1}月 · 第${MENU_WEEK}周 · r${DESIGN_REV}</span>
       <div class="cal-nav">
         <button onclick="shiftWeek(-1)">‹</button>
         <button onclick="shiftWeek(1)">›</button>
@@ -604,7 +567,6 @@ function render(){
     </div>
     <div class="cal-week"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
     <div class="cal-grid">${calGrid()}</div>
-    <div class="cal-tip"><i onclick="shiftWeek(-1)">‹</i>滑动查看其他周<i onclick="shiftWeek(1)">›</i></div>
     <div class="cal-legend">
       <span><i style="background:var(--gold2)"></i>今天</span>
       <span><i style="background:var(--ink)"></i>选中</span>
@@ -639,8 +601,8 @@ function render(){
   $('confirmBar').style.display='block';
   $('confirmBar').innerHTML=`
     <div class="prog">
-      <div class="prog-bg"><div class="prog-fill" style="width:${total?Math.round(filled/total*100):0}%"></div></div>
       <div class="prog-txt">已填出库单 ${filled} / ${total}</div>
+      <div class="prog-bg"><div class="prog-fill" style="width:${total?Math.round(filled/total*100):0}%"></div></div>
     </div>`;
 }
 /* 当天食材总数（去重） */
@@ -1266,8 +1228,7 @@ function exportLunchImage(){
 }
 
 function init(){
-  $('verBadge').textContent='第'+MENU_WEEK+'周 · r'+DESIGN_REV;
-  $('dateSub').textContent=(new Date().getMonth()+1)+'月'+(new Date().getDate())+'日 '+DAYS[dowOf(new Date())-1]+' · 第'+MENU_WEEK+'周';
+  $('dateSub').textContent=(new Date().getMonth()+1)+'月'+(new Date().getDate())+'日 '+DAYS[dowOf(new Date())-1];
   window._editing=false;
   cur=new Date();
   render();
