@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="食堂出库">
+<meta name="apple-mobile-web-app-title" content="丰都三中·每周菜谱">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#15171a">
 <meta name="format-detection" content="telephone=no">
@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>食堂出库</title>
+<title>丰都三中·每周菜谱</title>
 <style>
 :root{
   --bg:#f5f6f7;--panel:#ffffff;--panel2:#f0f2f5;--line:#e5e8ec;--line2:#cfd5dd;
@@ -179,12 +179,26 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--blue)}
   .dish-row .dn{flex:0 0 82px}
   .sum-grid{gap:4px 12px}
 }
+
+/* === 菜谱手册版：藏出库/导入入口 + 轻度精修 === */
+#tabOut,#btnImport{display:none!important}
+.brand{font-size:16px;letter-spacing:.2px}
+.brand b{font-weight:600}
+.top-in{padding:11px 14px}
+.card{border-radius:16px;padding:15px;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.sec-h .t{font-weight:600}
+.cal-head .ym{font-weight:600}
+.cal-week{gap:2px;margin-bottom:2px}
+.cal-week span{padding:2px 0}
+.cal-grid{gap:2px}
+.cal-day{height:30px;border-radius:8px}
+.cal-legend{margin-top:8px}
 </style>
 </head>
 <body>
 <div class="top">
   <div class="top-in">
-    <div class="brand"><b>食堂出库</b><span class="ver" id="verBadge"></span></div>
+    <div class="brand"><b>丰都三中·每周菜谱</b><span class="ver" id="verBadge"></span></div>
     <div class="tabbar">
       <button class="tab on" id="tabMain" onclick="switchView('main')">菜谱</button>
       <button class="tab" id="tabOut" onclick="switchView('outbound')">出库</button>
