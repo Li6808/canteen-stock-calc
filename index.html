@@ -5,7 +5,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="丰都三中·每周菜谱">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#f5efe1">
+<meta name="theme-color" content="#eef5f3">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -13,17 +13,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>丰都三中·每周菜谱</title>
 <style>
+/* 内嵌方正小标宋（仅本页用到的 500+ 字，82KB），手机端也能正确显示 */
+@font-face{
+  font-family:"FZXiaoBiao";
+  src:url("fangzheng-xiaobiaosong.woff2") format("woff2");
+  font-display:swap;
+}
 :root{
-  --bg:#f7f1e3;--panel:#fffdf7;--panel2:#f2ecdc;--line:#e8dfc9;--line2:#cfc4a9;
-  --tx:#2b332c;--tx2:#6a7268;--tx3:#a09988;
-  /* 主绿改成 App 图标「食材纸箱」的中绿，比原先深墨绿更亮更饱满 */
-  --ink:#3f7b5b;--ink2:#578f6d;--ink-d:#28553f;--gold:#e8d3a0;--gold2:#f2e3bd;
-  --paper:#fbf6ea;--rice:#f0e7d2;
-  --amber:#b07d3a;--red:#b85c4a;--green:#2e7d54;--blue:#2f6f8f;--purple:#7a5fa8;
-  --amber-bg:#f6ecd8;--red-bg:#f9e6e2;--green-bg:#e7f0e4;--blue-bg:#e2ecf2;--purple-bg:#ece7f8;
-  --orange:#d85a30;
+  /* 配色取自新图标：青绿背景 + 米白餐盘 + 深/浅叶绿 + 橙点 */
+  --bg:#eef5f3;--panel:#fefaf0;--panel2:#f2ece0;--line:#e3e9e2;--line2:#c9d4cc;
+  --tx:#2c3630;--tx2:#63726a;--tx3:#9aa9a1;
+  --ink:#3c8d7f;--ink2:#559f92;--ink-d:#2e6b5f;--gold:#f0d7a8;--gold2:#f6e9c8;
+  --paper:#fbf7ee;--rice:#eef3ec;
+  --amber:#b8863f;--red:#d8623a;--green:#5a9e4a;--blue:#4a8fa8;--purple:#8a6fb0;
+  --amber-bg:#fbf0dc;--red-bg:#fbe9e0;--green-bg:#e9f3e3;--blue-bg:#e3f0f3;--purple-bg:#efe9f8;
+  --orange:#e8623a;
+  --teal:#a8d9d3;
   --r:10px;--r2:14px;
-  --font:"方正小标宋简体","FZXiaoBiaoSong-B05S","STZhongsong","SimSun","Songti SC",serif;
+  --font:"FZXiaoBiao","方正小标宋简体","STZhongsong","SimSun",serif;
   --num:"Times New Roman",Times,serif;
 }
 *{box-sizing:border-box}
@@ -218,7 +225,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--blue)}
    交互保持不变：全部摊开，不做点进去看详情
    ============================================================ */
 body{background:var(--bg)}
-.top{background:var(--panel);border-bottom:1px solid var(--line)}
+.top{background:var(--teal);border-bottom:1px solid #96cbc4}
 .top-in{padding:10px 12px;gap:9px;align-items:center}
 .brand-txt b{font-size:15px;letter-spacing:.4px;color:var(--ink)}
 .brand .subtitle{font-size:10.5px;color:var(--tx3)}
@@ -277,6 +284,7 @@ body{background:var(--bg)}
 .sum-col .cat{font-size:12px;font-weight:700;margin:12px 0 5px;padding-left:8px;border-left-width:3px;letter-spacing:.3px}
 .sum-col .cat:first-child{margin-top:0}
 .ing-row{padding:7px 0 7px 8px;border-bottom:1px dashed #f0e8d8;gap:8px;align-items:center}
+.ing-row .iicon{width:22px;height:22px;flex:0 0 22px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:13px;line-height:1}
 .ing-row .dot{
   width:17px;height:17px;flex:0 0 auto;border-radius:50%;
   border:1.5px solid var(--line2);display:inline-flex;align-items:center;justify-content:center;
@@ -374,11 +382,16 @@ body{background:var(--bg)}
 <script src="xlsx.full.min.js"></script>
 <script>
 const APP_VERSION='V2.5';
-const DESIGN_REV=3;   // 界面改版小版本，每次改界面 +1，显示在日历标题
+const DESIGN_REV=4;   // 界面改版小版本，每次改界面 +1，显示在顶栏版本号 V1.x
+const UI_MAJOR=1;     // 版本号主位，显示为 V1.x
 const MENU_WEEK='15';  // 当前菜谱周次（改周时这里 + MENU_VER 一起改，MENU_VER 自动拼接）
 const APP_BUILD='2026-11-14 22:03:23';
 const CHANGELOG=[
-  {version:'V2.5 · r'+DESIGN_REV,date:'2026-12-10',items:[
+  {version:'V1.'+DESIGN_REV,date:'2026-12-10',items:[
+    'V1.4：配色换成新图标的青绿+米白+叶绿+橙点，App 图标换成餐盘图',
+    'V1.4：内嵌方正小标宋字体（82KB），手机端也能正确显示',
+    'V1.4：版本号改 V1.x 格式，显示在顶栏日期后；去掉日历里的 r 号',
+    'V1.4：所有食材行（备料/汇总/营养午餐）都加圆形食材图标',
     'r3：每道菜加圆形食物图标，自动按菜名匹配',
     'r3：字体换方正小标宋，数字换 Times New Roman 新罗马体',
     'r3：删掉顶栏 logo 图标，各行统一上下左右居中对齐',
@@ -392,7 +405,7 @@ const CHANGELOG=[
     '界面重设计 r1：暖米纸底 + 墨绿主卡 + 米金衬线日期，白纸卡片分组',
     '日历改为「只显示当前一周」：周一至周日横排，左右箭头按周切换',
     '全天菜谱加 01/02/03 编号，营养午餐改橙色标签卡，食材行加勾选圆点',
-    '顶部显示「第'+MENU_WEEK+'周 · r'+DESIGN_REV+'」，以后每次界面改版小版本号 +1',
+    '顶部显示版本号 V1.x，每改一版递增一次，显示在标题栏日期后',
     '保持「全部摊开」：备料清单、食材汇总、出库单、已出库绿点、进度条全部保留'
   ]},
   {version:'V2.5',date:'2026-11-14 22:03:23',items:[
@@ -552,7 +565,7 @@ function render(){
   // 一周日历（只显示周一~周日）
   h+=`<div class="card">
     <div class="cal-head">
-      <span class="ym">${cur.getFullYear()}年${cur.getMonth()+1}月 · 第${MENU_WEEK}周 · r${DESIGN_REV}</span>
+      <span class="ym">${cur.getFullYear()}年${cur.getMonth()+1}月 · 第${MENU_WEEK}周菜谱</span>
       <div class="cal-nav">
         <button onclick="shiftWeek(-1)">‹</button>
         <button onclick="shiftWeek(1)">›</button>
@@ -666,7 +679,7 @@ function prepList(dow){
   return CATS.map(c=>{
     const arr=groups[c];
     if(!arr.length)return '';
-    return `<div class="prep-row"><span class="prep-dot" style="background:${colorVar[c]}"></span><span class="prep-cat">${c}</span><span class="prep-ings">${arr.map(esc).join(' · ')}</span></div>`;
+    return `<div class="prep-row"><span class="prep-dot" style="background:${colorVar[c]}"></span><span class="prep-cat">${c}</span><span class="prep-ings">${arr.map(x=>ingIcon(x)+' '+esc(x)).join(' &nbsp;·&nbsp; ')}</span></div>`;
   }).join('');
 }
 function sumGrid(dow,slot,onlyLunch){
@@ -709,6 +722,7 @@ function sumGrid(dow,slot,onlyLunch){
       const doneKey=di+(onlyLunch?'|午':'')+'|'+ing;
       const done=S.outDetail[doneKey];
       return `<div class="ing-row">
+        <span class="iicon">${ingIcon(ing)}</span>
         <span class="dot${done?' on':''}">${done?'✓':''}</span>
         <span class="nm">${esc(ing)}</span>
         ${s.length?`<span class="slots">${slotsHtml}</span>`:''}
@@ -741,6 +755,29 @@ function dishIcon(name){
   if(/萝卜/.test(n))return '🥕';
   if(/冬瓜|倭瓜|瓜/.test(n))return '🥒';
   if(/西红柿|番茄/.test(n))return '🍅';
+  return '🥬';
+}
+/* 食材图标：按食材名匹配 emoji */
+function ingIcon(name){
+  const n=name||'';
+  if(/大米|米/.test(n)&&!/米豆/.test(n))return '🍚';
+  if(/面粉|馒头|包子/.test(n))return '🌾';
+  if(/面条|粉条|苕粉|粉丝/.test(n))return '🍜';
+  if(/菜油|油$/.test(n))return '🫒';
+  if(/鸡蛋|蛋/.test(n))return '🥚';
+  if(/排骨/.test(n))return '🍖';
+  if(/牛肉/.test(n))return '🥩';
+  if(/鸡|鸭|羊肉/.test(n))return '🍗';
+  if(/肉/.test(n))return '🥩';
+  if(/海带|紫菜|木耳/.test(n))return '🌿';
+  if(/黄豆|大豆|米豆|青豆|豌豆/.test(n))return '🫘';
+  if(/玉米/.test(n))return '🌽';
+  if(/南瓜|倭瓜|冬瓜|瓜/.test(n))return '🎃';
+  if(/土豆|洋芋/.test(n))return '🥔';
+  if(/萝卜/.test(n))return '🥕';
+  if(/西红柿|番茄/.test(n))return '🍅';
+  if(/豆腐|豆干/.test(n))return '🧈';
+  if(/莲白|白菜|油麦菜|小白菜|花菜|豆芽|芹菜|蒜苔|豇豆|茄子|藕|青椒|尖椒|洋葱/.test(n))return '🥬';
   return '🥬';
 }
 function slotBlock(dow,slot){
@@ -1246,7 +1283,7 @@ function exportLunchImage(){
 }
 
 function init(){
-  $('dateSub').textContent=(new Date().getMonth()+1)+'月'+(new Date().getDate())+'日 '+DAYS[dowOf(new Date())-1];
+  $('dateSub').innerHTML=(new Date().getMonth()+1)+'月'+(new Date().getDate())+'日 '+DAYS[dowOf(new Date())-1]+'  <b style="color:var(--ink-d);font-weight:700">V'+UI_MAJOR+'.'+DESIGN_REV+'</b>';
   window._editing=false;
   cur=new Date();
   render();
