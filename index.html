@@ -193,12 +193,27 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--blue)}
 .cal-grid{gap:2px}
 .cal-day{height:30px;border-radius:8px}
 .cal-legend{margin-top:8px}
+
+/* === 标题副标题 + 备料清单 === */
+.brand-txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.brand .subtitle{font-size:11px;color:var(--tx3);font-weight:400;white-space:nowrap}
+.cal-head{justify-content:flex-start;gap:10px}
+.cal-head .cal-nav{margin-left:auto}
+.prep-list{display:flex;flex-direction:column;gap:9px}
+.prep-row{display:flex;align-items:flex-start;gap:9px;font-size:13px;line-height:1.5}
+.prep-dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;margin-top:5px}
+.prep-cat{font-size:11px;color:var(--tx3);flex:0 0 58px;padding-top:1px}
+.prep-ings{flex:1;color:var(--tx);word-break:break-all}
+.prep-none{color:var(--tx3);font-size:12px}
 </style>
 </head>
 <body>
 <div class="top">
   <div class="top-in">
-    <div class="brand"><b>丰都三中·每周菜谱</b><span class="ver" id="verBadge"></span></div>
+    <div class="brand">
+      <div class="brand-txt"><b>丰都三中·每周菜谱</b><span class="subtitle" id="dateSub"></span></div>
+      <span class="ver" id="verBadge"></span>
+    </div>
     <div class="tabbar">
       <button class="tab on" id="tabMain" onclick="switchView('main')">菜谱</button>
       <button class="tab" id="tabOut" onclick="switchView('outbound')">出库</button>
@@ -400,6 +415,11 @@ function render(){
   </div>`;
 
   h+=`<div class="card">
+    <div class="sec-h"><span class="t">今日备料清单</span><span class="s">${DAYS[dow-1]} · 按分类</span></div>
+    <div class="prep-list">${prepList(dow)}</div>
+  </div>`;
+
+  h+=`<div class="card">
     <div class="sec-h"><span class="t">${DAYS[dow-1]} · 食材汇总</span><span class="s">后跟出库单</span></div>
     <div class="sum-grid">${sumGrid(dow)}</div>
   </div>`;
@@ -476,6 +496,25 @@ function calGrid(){
   return cells;
 }
 
+
+function prepList(dow){
+  const groups={};CATS.forEach(c=>groups[c]=[]);
+  const seen=new Set();
+  SLOTS.forEach(sl=>{
+    S.menu[dow][sl].forEach(x=>x.i.forEach(ing=>{
+      if(seen.has(ing))return;seen.add(ing);
+      groups[catOf(ing)].push(ing);
+    }));
+  });
+  // 午餐单独补菜油（与 sumGrid 一致）
+  if(!seen.has('菜油'))groups[catOf('菜油')].push('菜油');
+  const colorVar={'米油面蛋':'var(--amber)','肉类':'var(--red)','蔬菜':'var(--green)','干鲜':'var(--purple)'};
+  return CATS.map(c=>{
+    const arr=groups[c];
+    if(!arr.length)return '';
+    return `<div class="prep-row"><span class="prep-dot" style="background:${colorVar[c]}"></span><span class="prep-cat">${c}</span><span class="prep-ings">${arr.map(esc).join(' · ')}</span></div>`;
+  }).join('');
+}
 function sumGrid(dow,slot,onlyLunch){
   const group={};
   CATS.forEach(c=>group[c]=[]);
@@ -1026,6 +1065,8 @@ function exportLunchImage(){
 
 function init(){
   $('verBadge').textContent=APP_VERSION;
+  var _wk=(MENU_VER.match(/w(\d+)/)||[])[1]||'';
+  $('dateSub').textContent=(new Date().getMonth()+1)+'月'+(new Date().getDate())+'日 '+DAYS[dowOf(new Date())-1]+(_wk?' · 第'+_wk+'周':'');
   window._editing=false;
   cur=new Date();
   render();
